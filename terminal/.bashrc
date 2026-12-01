@@ -144,7 +144,9 @@ export NVM_DIR="$HOME/.nvm"
 
 # mise: global tools from ~/.config/mise/config.toml (LSPs, formatters, linters
 # for neovim), overridden per project by mise.toml. Keep this last so its tools
-# win over anything `go install`ed into a gvm pkgset.
+# win over anything `go install`ed into a gvm pkgset. No "already activated"
+# guard: the prompt hook isn't inherited by child shells and PROMPT_COMMAND is
+# reset above, so every interactive shell needs this (re-running it is safe).
 if command -v mise &>/dev/null; then
 	eval "$(mise activate bash)"
 fi

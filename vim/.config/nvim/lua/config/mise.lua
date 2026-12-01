@@ -1,10 +1,10 @@
 -- Make mise-managed tools visible to neovim (replaces mason.nvim's PATH setup).
 --
--- A shell with `mise activate` already has every tool on $PATH, and login
--- shells get the shims from ~/.profile. If neither applies (nvim started from
--- somewhere that skipped both), prepend the shims, like mason prepended its
--- bin dir. Shims pick the version from the nearest mise.toml, falling back to
--- the global ~/.config/mise/config.toml.
+-- A shell with `mise activate` (.bashrc) already has every tool on $PATH. If
+-- nvim was started from somewhere else (a desktop launcher, a non-interactive
+-- shell), prepend the shims, like mason prepended its bin dir. Shims pick the
+-- version from the nearest mise.toml, falling back to the global
+-- ~/.config/mise/config.toml.
 if vim.env.MISE_SHELL then
   return
 end
