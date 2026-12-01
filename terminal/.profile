@@ -44,6 +44,12 @@ if [ -z ${PATH_CONFIGURED+x} ]; then
   #    PATH="$PATH:$HOME/bin"
   #fi
 
+  # mise shims for non-interactive use (e.g. nvim launched from the desktop);
+  # interactive shells switch to `mise activate` in .bashrc
+  if command -v mise >/dev/null 2>&1; then
+    eval "$(mise activate bash --shims)"
+  fi
+
   export PATH_CONFIGURED="true"
 fi
 

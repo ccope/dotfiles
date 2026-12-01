@@ -141,3 +141,10 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 [[ -s "/home/cam/.gvm/scripts/gvm" ]] && source "/home/cam/.gvm/scripts/gvm"
+
+# mise: global tools from ~/.config/mise/config.toml (LSPs, formatters, linters
+# for neovim), overridden per project by mise.toml. Keep this last so its tools
+# win over anything `go install`ed into a gvm pkgset.
+if command -v mise &>/dev/null; then
+	eval "$(mise activate bash)"
+fi

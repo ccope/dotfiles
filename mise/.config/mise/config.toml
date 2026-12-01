@@ -1,0 +1,77 @@
+# Global mise config: the fallback toolset used anywhere a project doesn't pin
+# its own versions in a mise.toml / .tool-versions.
+#
+# This replaces mason.nvim: everything LazyVim (and the extras enabled in
+# vim/.config/nvim/lazyvim.json) used to install through mason lives here, and
+# neovim finds it on $PATH. Projects can override any of these, e.g. pin
+# gopls / golangci-lint to match their Go version.
+#
+#   stow mise           # link this file to ~/.config/mise/config.toml
+#   mise install        # install everything below
+#   mise upgrade        # the equivalent of :MasonUpdate + updating packages
+#
+# The npm:, go: and pipx: backends need node/npm, go and uv (or pipx) on PATH
+# when installing, same as mason did. Language runtimes themselves stay with
+# their own managers (gvm, rustup, pyenv, nvm).
+
+[tools]
+# ---------------------------------------------------------------- treesitter --
+# nvim-treesitter (main) needs the CLI to build parsers; LazyVim used to fetch
+# it with mason if it was missing.
+tree-sitter = "latest"
+
+# ---------------------------------------------------------------------- bash --
+"npm:bash-language-server" = "latest" # bashls (util.dot extra)
+shellcheck = "latest"                 # diagnostics via bashls (util.dot extra)
+shfmt = "latest"                      # conform: sh (LazyVim core)
+
+# ----------------------------------------------------------------------- lua --
+lua-language-server = "latest" # lua_ls (LazyVim core)
+stylua = "latest"              # conform: lua (LazyVim core)
+
+# ------------------------------------------------------------------------ go --
+"go:golang.org/x/tools/gopls" = "latest"            # gopls
+"go:golang.org/x/tools/cmd/goimports" = "latest"    # conform: go
+gofumpt = "latest"                                  # conform: go
+golangci-lint = "latest"                            # nvim-lint: go
+"go:github.com/go-delve/delve/cmd/dlv" = "latest"   # nvim-dap-go
+
+# ---------------------------------------------------------------------- rust --
+# rustaceanvim requires rust-analyzer on $PATH; codelldb is picked up from
+# $PATH by rustaceanvim (rust) and the clangd extra (c/c++) for debugging.
+rust-analyzer = "latest"
+"github:vadimcn/codelldb" = { version = "latest", bin_path = "extension/adapter" }
+
+# ---------------------------------------------------------------------- yaml --
+"npm:yaml-language-server" = "latest" # yamlls
+
+# --------------------------------------------------------------------- c/c++ --
+"github:clangd/clangd" = "latest" # clangd
+
+# -------------------------------------------------------------------- docker --
+"npm:dockerfile-language-server-nodejs" = "latest"    # dockerls
+"npm:@microsoft/compose-language-service" = "latest"  # docker_compose_language_service
+hadolint = "latest"                                   # nvim-lint: dockerfile
+
+# ---------------------------------------------------------------------- json --
+"npm:vscode-langservers-extracted" = "latest" # jsonls
+
+# ------------------------------------------------------------------ markdown --
+marksman = "latest"           # marksman
+markdownlint-cli2 = "latest"  # nvim-lint + conform: markdown
+"npm:markdown-toc" = "latest" # conform: markdown
+
+# -------------------------------------------------------------------- python --
+"npm:pyright" = "latest"  # pyright
+ruff = "latest"           # ruff (lsp)
+"pipx:debugpy" = "latest" # nvim-dap-python runs `debugpy-adapter`
+
+# ----------------------------------------------------------------------- sql --
+"pipx:sqlfluff" = "latest" # nvim-lint + conform: sql
+
+# ----------------------------------------------------------------- terraform --
+terraform-ls = "latest" # terraformls
+tflint = "latest"
+
+# ---------------------------------------------------------------------- toml --
+taplo = "latest" # taplo
