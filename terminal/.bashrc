@@ -98,7 +98,7 @@ fi
 #POWERLINE="$HOME/.local/lib/python3*/site-packages/powerline/bindings/bash/powerline.sh"
 #GLOBAL_PYTHON_VERSION=$(cat $PYENV_ROOT/version)
 #POWERLINE="$HOME/.pyenv/versions/${GLOBAL_PYTHON_VERSION}/lib/python3.7/site-packages/powerline/bindings/bash/powerline.sh"
-POWERLINE=($HOME/.local/pipx/venvs/powerline-status/lib/python3*/site-packages/powerline/bindings/bash/powerline.sh)
+POWERLINE=($HOME/.local/share/pipx/venvs/powerline-status/lib/python3*/site-packages/powerline/bindings/bash/powerline.sh)
 if [ "$color_prompt" == yes ]
 then
 	export LESS="-R"
