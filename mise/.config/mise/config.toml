@@ -49,20 +49,21 @@ rust-analyzer = "latest"
 "github:clangd/clangd" = "latest" # clangd
 
 # -------------------------------------------------------------------- docker --
-"npm:dockerfile-language-server-nodejs" = "latest"    # dockerls
-"npm:@microsoft/compose-language-service" = "latest"  # docker_compose_language_service
-hadolint = "latest"                                   # nvim-lint: dockerfile
+# Docker's own server (Go) covers Dockerfile + Compose, replacing the docker
+# extra's two Node servers (see lua/plugins/lang.lua)
+"github:docker/docker-language-server" = "latest" # docker_language_server
+hadolint = "latest"                               # nvim-lint: dockerfile
 
 # ---------------------------------------------------------------------- json --
 "npm:vscode-langservers-extracted" = "latest" # jsonls
 
 # ------------------------------------------------------------------ markdown --
 marksman = "latest"           # marksman
-markdownlint-cli2 = "latest"  # nvim-lint + conform: markdown
+rumdl = "latest"              # nvim-lint + conform: markdown (instead of markdownlint-cli2)
 "npm:markdown-toc" = "latest" # conform: markdown
 
 # -------------------------------------------------------------------- python --
-"npm:pyright" = "latest"  # pyright
+ty = "latest"             # ty (instead of pyright, see config/options.lua)
 ruff = "latest"           # ruff (lsp)
 "pipx:debugpy" = "latest" # nvim-dap-python runs `debugpy-adapter`
 
