@@ -32,10 +32,6 @@ if [ -z ${PATH_CONFIGURED+x} ]; then
   fi
   unset PYENV_ROOT
 
-  if [[ -d "$HOME/projects/go/bin" && "$PATH" != [:^]*"$HOME/projects/go/bin"[:$]* ]]; then
-    PATH="$PATH:$HOME/projects/go/bin"
-  fi
-
   if [[ -d "$HOME/.cargo/bin" && "$PATH" != [:^]*"$HOME/cargo/bin"[:$]* ]]; then
     PATH="$PATH:$HOME/.cargo/bin"
   fi
@@ -61,6 +57,3 @@ fi
 
 export MOZ_DBUS_REMOTE=1
 export MOZ_ENABLE_WAYLAND=1
-export GOPATH="$HOME/projects/go"
-export GOBIN="$HOME/projects/go/bin"
-export GOROOT="$HOME/.go"
