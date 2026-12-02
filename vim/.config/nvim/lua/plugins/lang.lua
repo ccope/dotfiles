@@ -19,11 +19,13 @@ return {
   {
     "mfussenegger/nvim-lint",
     optional = true,
+    -- rumdl >= 0.2.52 prints diagnostics for stdin input on stdout, but
+    -- upstream's rumdl linter still reads stderr. Track the fork's fix (also
+    -- pinned in lazy-lock.json) until it lands upstream, then drop these two.
+    url = "https://github.com/ccope/nvim-lint.git",
+    branch = "rumdl-stdout",
     opts = function(_, opts)
       opts.linters_by_ft.markdown = { "rumdl" }
-      -- rumdl >= 0.2.52 prints diagnostics for stdin input on stdout, but
-      -- nvim-lint's rumdl definition still reads stderr.
-      opts.linters.rumdl = { stream = "stdout" }
     end,
   },
   {
