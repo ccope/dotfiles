@@ -1,0 +1,18 @@
+# Stow's built-in ignore list, less \.gitignore: this package links it as
+# ~/.gitignore (core.excludesfile in .gitconfig). A .stow-local-ignore
+# replaces the built-in list, so the rest of it is repeated here.
+RCS
+.+,v
+CVS
+\.\#.+
+\.cvsignore
+\.svn
+_darcs
+\.hg
+\.git
+\.gitmodules
+.+~
+\#.*\#
+^/README.*
+^/LICENSE.*
+^/COPYING

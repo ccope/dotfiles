@@ -3,18 +3,32 @@
 #
 # This replaces mason.nvim: everything LazyVim (and the extras enabled in
 # vim/.config/nvim/lazyvim.json) used to install through mason lives here, and
-# neovim finds it on $PATH. Projects can override any of these, e.g. pin
-# gopls / golangci-lint to match their Go version.
+# neovim finds it on $PATH. So do the command-line tools the shell config
+# uses. Projects can override any of these, e.g. pin gopls / golangci-lint to
+# match their Go version.
 #
-#   stow mise           # link this file to ~/.config/mise/config.toml
-#   mise install        # install everything below
+#   scripts/mise.sh     # install mise, then everything below (part of
+#                       # scripts/bootstrap.sh, which links this file first)
 #   mise upgrade        # the equivalent of :MasonUpdate + updating packages
 #
 # The go:, cargo: and pipx: backends need go, cargo and uv (or pipx) on PATH
 # when installing. Nothing here needs node or npm. Language runtimes
-# themselves stay with their own managers (gvm, rustup, pyenv).
+# themselves stay with their own managers (gvm, rustup, pyenv), which
+# scripts/go.sh, rust.sh and python.sh install.
 
 [tools]
+# --------------------------------------------------------------------- shell --
+# Command-line tools from the shell config, as release binaries under their
+# own names (Ubuntu renames bat and fd, and doesn't package skim or
+# difftastic). .bashrc reads .bash_aliases after `mise activate`, so the
+# aliases find them.
+bat = "latest"        # alias cat (terminal/.bash_aliases)
+lsd = "latest"        # alias ls, la, lla, lt
+ripgrep = "latest"    # rg: rgvi, and grep in neovim's pickers
+fd = "latest"         # file search in neovim's pickers
+skim = "latest"       # sk: skvi, rgvi
+difftastic = "latest" # difft: git difftool / mergetool (git/.gitconfig)
+
 # ---------------------------------------------------------------- treesitter --
 # nvim-treesitter (main) needs the CLI to build parsers; LazyVim used to fetch
 # it with mason if it was missing.
