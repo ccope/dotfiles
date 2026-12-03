@@ -10,9 +10,9 @@
 #   mise install        # install everything below
 #   mise upgrade        # the equivalent of :MasonUpdate + updating packages
 #
-# The npm:, go: and pipx: backends need node/npm, go and uv (or pipx) on PATH
-# when installing, same as mason did. Language runtimes themselves stay with
-# their own managers (gvm, rustup, pyenv, nvm).
+# The go:, cargo: and pipx: backends need go, cargo and uv (or pipx) on PATH
+# when installing. Nothing here needs node or npm. Language runtimes
+# themselves stay with their own managers (gvm, rustup, pyenv).
 
 [tools]
 # ---------------------------------------------------------------- treesitter --
@@ -21,9 +21,13 @@
 tree-sitter = "latest"
 
 # ---------------------------------------------------------------------- bash --
-"npm:bash-language-server" = "latest" # bashls (util.dot extra)
-shellcheck = "latest"                 # diagnostics via bashls (util.dot extra)
-shfmt = "latest"                      # conform: sh (LazyVim core)
+# shuck (Rust) replaces the util.dot extra's bash-language-server (Node) and
+# the shellcheck it ran: see lua/plugins/lang.lua. Built from the nvim-build
+# branch of ccope/shuck, whose hover can show bash's `help` and man pages
+# (release 0.2.12's can't). Rebuild after a rebase with
+#   mise install --force cargo:https://github.com/ccope/shuck
+"cargo:https://github.com/ccope/shuck" = { version = "branch:nvim-build", crate = "shuck-cli" }
+shfmt = "latest" # conform: sh (LazyVim core)
 
 # ----------------------------------------------------------------------- lua --
 lua-language-server = "latest" # lua_ls (LazyVim core)
@@ -43,7 +47,12 @@ rust-analyzer = "latest"
 "github:vadimcn/codelldb" = { version = "latest", bin_path = "extension/adapter" }
 
 # ---------------------------------------------------------------------- yaml --
-"npm:yaml-language-server" = "latest" # yamlls
+# rlsp-yaml (rlsp_yaml in lua/plugins/lang.lua), built from the nvim-build
+# branch of ccope/rlsp: release 0.14.0 doesn't follow schema redirects, and
+# the branch can leave the formatter out (no default features).
+# The branch gets rebased onto upstream; to rebuild it after that:
+#   mise install --force cargo:https://github.com/ccope/rlsp
+"cargo:https://github.com/ccope/rlsp" = { version = "branch:nvim-build", crate = "rlsp-yaml", default-features = false }
 
 # --------------------------------------------------------------------- c/c++ --
 "github:clangd/clangd" = "latest" # clangd
@@ -55,12 +64,18 @@ rust-analyzer = "latest"
 hadolint = "latest"                               # nvim-lint: dockerfile
 
 # ---------------------------------------------------------------------- json --
-"npm:vscode-langservers-extracted" = "latest" # jsonls
+# jsonvet (jsonvet in lua/plugins/lang.lua), built from the nvim-build branch
+# of ccope/jsonvet: release 4.1.1's language server can't use SchemaStore,
+# and its catalog only reads schemas on schemastore.org that don't link to
+# other files. Rebuild after a rebase with
+#   mise install --force cargo:https://github.com/ccope/jsonvet
+"cargo:https://github.com/ccope/jsonvet" = { version = "branch:nvim-build", crate = "jsonvet-cli" }
 
 # ------------------------------------------------------------------ markdown --
-marksman = "latest"           # marksman
-rumdl = "latest"              # nvim-lint + conform: markdown (instead of markdownlint-cli2)
-"npm:markdown-toc" = "latest" # conform: markdown
+# No markdown-toc (Node): marksman's code actions create and update a table of
+# contents instead.
+marksman = "latest" # marksman
+rumdl = "latest"    # nvim-lint + conform: markdown (instead of markdownlint-cli2)
 
 # -------------------------------------------------------------------- python --
 ty = "latest"             # ty (instead of pyright, see config/options.lua)

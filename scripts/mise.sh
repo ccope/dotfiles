@@ -22,4 +22,8 @@ if ! command -v go &>/dev/null; then
 	echo "warning: no go on PATH (gvm use <version> --default?); go: tools will fail to install" >&2
 fi
 
+if ! command -v cargo &>/dev/null; then
+	echo "warning: no cargo on PATH (rustup?); cargo: tools (rlsp-yaml, jsonvet, shuck) will fail to install" >&2
+fi
+
 mise install

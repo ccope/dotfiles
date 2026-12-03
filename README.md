@@ -18,10 +18,11 @@ Neovim tooling
 ====
 LSP servers, formatters, linters and debuggers come from [mise](https://mise.jdx.dev)
 rather than mason.nvim. `mise/.config/mise/config.toml` is the global fallback
-toolset; a project's own `mise.toml` overrides it.
+toolset; a project's own `mise.toml` overrides it. `shuck/.config/shuck/shuck.toml`
+is the fallback rule set for shuck, the shell language server.
 ```
-stow mise && ./scripts/mise.sh   # install mise + the global tools
-mise upgrade                     # update them
+stow mise shuck && ./scripts/mise.sh   # install mise + the global tools
+mise upgrade                           # update them
 ```
 
 TODO
