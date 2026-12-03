@@ -1,0 +1,93 @@
+# Global mise config: the fallback toolset used anywhere a project doesn't pin
+# its own versions in a mise.toml / .tool-versions.
+#
+# This replaces mason.nvim: everything LazyVim (and the extras enabled in
+# vim/.config/nvim/lazyvim.json) used to install through mason lives here, and
+# neovim finds it on $PATH. Projects can override any of these, e.g. pin
+# gopls / golangci-lint to match their Go version.
+#
+#   stow mise           # link this file to ~/.config/mise/config.toml
+#   mise install        # install everything below
+#   mise upgrade        # the equivalent of :MasonUpdate + updating packages
+#
+# The go:, cargo: and pipx: backends need go, cargo and uv (or pipx) on PATH
+# when installing. Nothing here needs node or npm. Language runtimes
+# themselves stay with their own managers (gvm, rustup, pyenv).
+
+[tools]
+# ---------------------------------------------------------------- treesitter --
+# nvim-treesitter (main) needs the CLI to build parsers; LazyVim used to fetch
+# it with mason if it was missing.
+tree-sitter = "latest"
+
+# ---------------------------------------------------------------------- bash --
+# shuck (Rust) replaces the util.dot extra's bash-language-server (Node) and
+# the shellcheck it ran: see lua/plugins/lang.lua. Built from the nvim-build
+# branch of ccope/shuck, whose hover can show bash's `help` and man pages
+# (release 0.2.12's can't). Rebuild after a rebase with
+#   mise install --force cargo:https://github.com/ccope/shuck
+"cargo:https://github.com/ccope/shuck" = { version = "branch:nvim-build", crate = "shuck-cli" }
+shfmt = "latest" # conform: sh (LazyVim core)
+
+# ----------------------------------------------------------------------- lua --
+lua-language-server = "latest" # lua_ls (LazyVim core)
+stylua = "latest"              # conform: lua (LazyVim core)
+
+# ------------------------------------------------------------------------ go --
+"go:golang.org/x/tools/gopls" = "latest"            # gopls
+"go:golang.org/x/tools/cmd/goimports" = "latest"    # conform: go
+gofumpt = "latest"                                  # conform: go
+golangci-lint = "latest"                            # nvim-lint: go
+"go:github.com/go-delve/delve/cmd/dlv" = "latest"   # nvim-dap-go
+
+# ---------------------------------------------------------------------- rust --
+# rustaceanvim requires rust-analyzer on $PATH; codelldb is picked up from
+# $PATH by rustaceanvim (rust) and the clangd extra (c/c++) for debugging.
+rust-analyzer = "latest"
+"github:vadimcn/codelldb" = { version = "latest", bin_path = "extension/adapter" }
+
+# ---------------------------------------------------------------------- yaml --
+# rlsp-yaml (rlsp_yaml in lua/plugins/lang.lua), built from the nvim-build
+# branch of ccope/rlsp: release 0.14.0 doesn't follow schema redirects, and
+# the branch can leave the formatter out (no default features).
+# The branch gets rebased onto upstream; to rebuild it after that:
+#   mise install --force cargo:https://github.com/ccope/rlsp
+"cargo:https://github.com/ccope/rlsp" = { version = "branch:nvim-build", crate = "rlsp-yaml", default-features = false }
+
+# --------------------------------------------------------------------- c/c++ --
+"github:clangd/clangd" = "latest" # clangd
+
+# -------------------------------------------------------------------- docker --
+# Docker's own server (Go) covers Dockerfile + Compose, replacing the docker
+# extra's two Node servers (see lua/plugins/lang.lua)
+"github:docker/docker-language-server" = "latest" # docker_language_server
+hadolint = "latest"                               # nvim-lint: dockerfile
+
+# ---------------------------------------------------------------------- json --
+# jsonvet (jsonvet in lua/plugins/lang.lua), built from the nvim-build branch
+# of ccope/jsonvet: release 4.1.1's language server can't use SchemaStore,
+# and its catalog only reads schemas on schemastore.org that don't link to
+# other files. Rebuild after a rebase with
+#   mise install --force cargo:https://github.com/ccope/jsonvet
+"cargo:https://github.com/ccope/jsonvet" = { version = "branch:nvim-build", crate = "jsonvet-cli" }
+
+# ------------------------------------------------------------------ markdown --
+# No markdown-toc (Node): marksman's code actions create and update a table of
+# contents instead.
+marksman = "latest" # marksman
+rumdl = "latest"    # nvim-lint + conform: markdown (instead of markdownlint-cli2)
+
+# -------------------------------------------------------------------- python --
+ty = "latest"             # ty (instead of pyright, see config/options.lua)
+ruff = "latest"           # ruff (lsp)
+"pipx:debugpy" = "latest" # nvim-dap-python runs `debugpy-adapter`
+
+# ----------------------------------------------------------------------- sql --
+"pipx:sqlfluff" = "latest" # nvim-lint + conform: sql
+
+# ----------------------------------------------------------------- terraform --
+terraform-ls = "latest" # terraformls
+tflint = "latest"
+
+# ---------------------------------------------------------------------- toml --
+taplo = "latest" # taplo

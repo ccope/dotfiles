@@ -1,0 +1,10 @@
+# Fallback shuck config, used where a project has no .shuck.toml or
+# shuck.toml of its own (a project's file replaces this one; they don't merge).
+#
+# shuck's defaults are its correctness, performance, portability and security
+# rules; its style rules are opt-in. S001 (quote parameter expansions) is
+# ShellCheck's SC2086, which bash-language-server used to report by default
+# through shellcheck. The rest of the style rules are noisy (S081 wants a
+# header comment on every script).
+[lint]
+extend-select = ["S001"]
