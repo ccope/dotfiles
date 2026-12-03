@@ -1,29 +1,27 @@
 #!/bin/bash
 # Install mise and the global toolset in mise/.config/mise/config.toml: the LSP
-# servers, formatters, linters and debuggers neovim uses (replaces mason.nvim).
-# Run `stow mise` first so ~/.config/mise/config.toml is in place.
-
-# go: tools are built with `go install` using gvm's default go, but only
-# interactive shells load gvm (.bashrc). Load it before `set -u`, which gvm's
-# scripts don't tolerate.
-if [[ -s "$HOME/.gvm/scripts/gvm" ]]; then
-	# shellcheck disable=SC1091
-	source "$HOME/.gvm/scripts/gvm"
-fi
-
+# servers, formatters, linters and debuggers neovim uses (replaces mason.nvim)
+# and the command-line tools the shell config uses. Needs the stow step (for
+# ~/.config/mise/config.toml), and the rust, go and python steps for the
+# cargo:, go: and pipx: tools. Update with `mise upgrade`.
 set -euo pipefail
+# shellcheck source-path=SCRIPTDIR source=lib.sh
+source "$(dirname -- "$(readlink -f -- "$0")")/lib.sh"
 
-if ! command -v mise &>/dev/null; then
+apt_install ca-certificates curl git
+use_managers
+
+[[ -e $HOME/.config/mise/config.toml ]] ||
+	die "no ~/.config/mise/config.toml; run scripts/stow.sh first"
+
+if ! have mise; then
+	log "installing mise"
 	curl -fsSL https://mise.run | sh # installs ~/.local/bin/mise
-	export PATH="$HOME/.local/bin:$PATH"
 fi
 
-if ! command -v go &>/dev/null; then
-	echo "warning: no go on PATH (gvm use <version> --default?); go: tools will fail to install" >&2
-fi
+have cargo || warn "no cargo (scripts/rust.sh); cargo: tools (shuck, rlsp-yaml, jsonvet) will fail to install"
+have go || warn "no go (scripts/go.sh); go: tools (gopls, goimports, dlv) will fail to install"
+have uv || have pipx || warn "no uv or pipx (scripts/python.sh); pipx: tools (debugpy, sqlfluff) will fail to install"
 
-if ! command -v cargo &>/dev/null; then
-	echo "warning: no cargo on PATH (rustup?); cargo: tools (rlsp-yaml, jsonvet, shuck) will fail to install" >&2
-fi
-
+log "mise install (the cargo: tools build from source, which takes a while)"
 mise install

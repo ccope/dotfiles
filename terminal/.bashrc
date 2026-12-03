@@ -74,15 +74,6 @@ GIT_PS1_SHOWSTASHSTATE=1
 GIT_PS1_SHOWUNTRACKEDFILES=1
 GIT_PS1_SHOWUPSTREAM="auto"
 
-# Alias definitions.
-# You may want to put all your additions into a separate file like
-# ~/.bash_aliases, instead of adding them here directly.
-# See /usr/share/doc/bash-doc/examples in the bash-doc package.
-
-if [ -f ~/.bash_aliases ]; then
-    . ~/.bash_aliases
-fi
-
 # enable programmable completion features (you don't need to enable
 # this, if it's already enabled in /etc/bash.bashrc and /etc/profile
 # sources /etc/bash.bashrc).
@@ -140,13 +131,20 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
-[[ -s "/home/cam/.gvm/scripts/gvm" ]] && source "/home/cam/.gvm/scripts/gvm"
+[[ -s "$HOME/.gvm/scripts/gvm" ]] && source "$HOME/.gvm/scripts/gvm"
 
 # mise: global tools from ~/.config/mise/config.toml (LSPs, formatters, linters
-# for neovim), overridden per project by mise.toml. Keep this last so its tools
-# win over anything `go install`ed into a gvm pkgset. No "already activated"
-# guard: the prompt hook isn't inherited by child shells and PROMPT_COMMAND is
-# reset above, so every interactive shell needs this (re-running it is safe).
+# for neovim, shell tools), overridden per project by mise.toml. Keep this after
+# the version managers so its tools win over anything `go install`ed into a gvm
+# pkgset. No "already activated" guard: the prompt hook isn't inherited by
+# child shells and PROMPT_COMMAND is reset above, so every interactive shell
+# needs this (re-running it is safe).
 if command -v mise &>/dev/null; then
 	eval "$(mise activate bash)"
+fi
+
+# Alias definitions (see /usr/share/doc/bash-doc/examples in the bash-doc
+# package). After mise, since they check for tools it installs (lsd, bat).
+if [ -f ~/.bash_aliases ]; then
+    . ~/.bash_aliases
 fi
